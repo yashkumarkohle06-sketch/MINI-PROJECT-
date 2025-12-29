@@ -1,0 +1,50 @@
+#include <stdio.h>
+
+int main()
+{
+    int n, i;
+    int marks[40];
+    int total = 0;
+    int maxTotal = 250;   // Initialized total marks as 250
+    float percentage;
+    char grade;
+
+    printf("\t--MINI PROJECT--\t\n");
+    printf("SUBMITED BY:-\tYASH KUMAR KOHLE \n");
+    printf("STUDENT ERP:-\tRU-25-11627\n");
+    printf("SUBMITED TO:-\tHARSH MULTANI SIR\n\n");
+
+    printf("Enter number of subjects: ");
+    scanf("%d", &n);
+
+    // Input marks
+    for (i = 0; i < n; i++)                                                                         
+    {
+        printf("Enter marks for subject %d: ", i + 1);
+        scanf("%d", &marks[i]);
+        total += marks[i];
+    }
+
+    // Calculate percentage out of 250
+    percentage = ((float)total / maxTotal) * 100;
+
+    // Grade system
+    if (percentage >= 90)
+        grade = 'A';
+    else if (percentage >= 75)
+        grade = 'B';
+    else if (percentage >= 60)
+        grade = 'C';
+    else if (percentage >= 40)
+        grade = 'D';
+    else
+        grade = 'F';
+
+    // Display result
+    printf("\n--- Result ---\n");
+    printf("Total Marks Obtained = %d / %d\n", total, maxTotal);
+    printf("Percentage = %.2f%%\n", percentage);
+    printf("Grade = %c\n", grade);
+
+    return 0;
+}
